@@ -64,16 +64,18 @@ class DbHelper {
   // Dengan cara ini, kita bisa memastikan bahwa database kita siap digunakan dengan skema yang benar,
   // dan kita juga bisa menangani perubahan skema di masa depan dengan mudah melalui migrasi versi database.
   //
-  // kita menggunakan openDatabase untuk membuka atau membuat database 
-  // dengan nama 'tugasku.db' di lokasi yang sesuai pada perangkat. 
-  // Kita juga menentukan versi database dan menyediakan callback 
+  // kita menggunakan openDatabase untuk membuka atau membuat database
+  // dengan nama 'tugasku.db' di lokasi yang sesuai pada perangkat.
+  // Kita juga menentukan versi database dan menyediakan callback
   // untuk menangani pembuatan, migrasi, dan konfigurasi database.
 
   // Aktifkan foreign key support
   Future<void> _onConfigure(Database db) async {
     await db.execute('PRAGMA foreign_keys = ON');
   }
-  // ini penting untuk memastikan bahwa jika kita memiliki tabel yang saling terkait (misalnya, jika kita menambahkan fitur kategori atau tag di masa depan), kita bisa menjaga integritas data dengan menggunakan foreign key.
+  // ini penting untuk memastikan bahwa jika kita memiliki tabel yang saling terkait
+  // (misalnya, jika kita menambahkan fitur kategori atau tag di masa depan),
+  // kita bisa menjaga integritas data dengan menggunakan foreign key.
 
   // ── Skema tabel ──────────────────────────────────────────────────────────
   Future<void> _onCreate(Database db, int version) async {
@@ -97,7 +99,12 @@ class DbHelper {
       'CREATE INDEX idx_todos_created_at ON $tableName($colCreatedAt)',
     );
   }
-  // skema tabel ini dirancang untuk menyimpan informasi tentang tugas-tugas yang akan dikelola dalam aplikasi. Setiap kolom memiliki tipe data yang sesuai dengan jenis informasi yang disimpan, dan beberapa kolom memiliki nilai default untuk memastikan integritas data. Selain itu, kita juga membuat index pada kolom is_done dan created_at untuk meningkatkan performa query yang sering digunakan dalam aplikasi, seperti memfilter tugas berdasarkan status selesai atau mengurutkan tugas berdasarkan tanggal pembuatan.
+  // skema tabel ini dirancang untuk menyimpan informasi tentang tugas-tugas yang akan dikelola dalam aplikasi.
+  // Setiap kolom memiliki tipe data yang sesuai dengan jenis informasi yang disimpan,
+  // dan beberapa kolom memiliki nilai default untuk memastikan integritas data.
+  // Selain itu, kita juga membuat index pada kolom is_done dan created_at
+  // untuk meningkatkan performa query yang sering digunakan dalam aplikasi,
+  // seperti memfilter tugas berdasarkan status selesai atau mengurutkan tugas berdasarkan tanggal pembuatan.
 
   // ── Migrasi versi database ───────────────────────────────────────────────
   // Selalu gunakan ALTER TABLE, JANGAN DROP TABLE (data hilang!)
@@ -119,6 +126,8 @@ class DbHelper {
     }
   }
 
-  // method close ini penting untuk memastikan bahwa kita tidak meninggalkan koneksi database terbuka yang tidak perlu, yang bisa menyebabkan masalah performa atau bahkan kebocoran memori.
-  // Dengan memanggil close() saat aplikasi tidak lagi membutuhkan akses ke database, kita bisa menjaga sumber daya tetap efisien dan mencegah potensi masalah di masa depan.
+  // method close ini penting untuk memastikan bahwa kita tidak meninggalkan koneksi database terbuka yang tidak perlu,
+  // yang bisa menyebabkan masalah performa atau bahkan kebocoran memori.
+  // Dengan memanggil close() saat aplikasi tidak lagi membutuhkan akses ke database,
+  // kita bisa menjaga sumber daya tetap efisien dan mencegah potensi masalah di masa depan.
 }

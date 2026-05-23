@@ -239,8 +239,10 @@ class _HomeScreenState extends State<HomeScreen> {
   // ── Daftar tugas ─────────────────────────────────────────────────────────
   Widget _buildList(BuildContext context) {
     final provider = context.watch<TodoProvider>();
-    //? mendapatkan instance provider untuk mengakses daftar tugas yang sudah difilter dan dicari berdasarkan status filter dan query pencarian saat ini.
-    //? Dengan cara ini, kita bisa menampilkan daftar tugas yang sesuai dengan kriteria yang dipilih oleh pengguna, sehingga mereka bisa dengan mudah melihat dan mengelola tugas-tugas mereka.
+    //? mendapatkan instance provider untuk mengakses daftar tugas yang sudah difilter
+    //? dan dicari berdasarkan status filter dan query pencarian saat ini.
+    //? Dengan cara ini, kita bisa menampilkan daftar tugas yang sesuai dengan kriteria yang dipilih oleh pengguna,
+    //? sehingga mereka bisa dengan mudah melihat dan mengelola tugas-tugas mereka.
 
     if (provider.isLoading) {
       return const Center(child: CircularProgressIndicator());

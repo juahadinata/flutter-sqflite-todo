@@ -64,6 +64,11 @@ class Todo {
     required this.createdAt,
   });
 
+  // Factory constructor untuk membuat Todo baru dengan nilai default
+  // dan tanggal pembuatan otomatis
+  // ini memudahkan kita untuk membuat instance Todo baru dengan hanya memberikan judul,
+  // sementara field lainnya akan diisi dengan nilai default atau tanggal saat ini secara otomatis.
+  // teknik ini juga membantu menjaga konsistensi data dan mengurangi boilerplate saat membuat tugas baru.
   factory Todo.create({
     required String title,
     String description = '',

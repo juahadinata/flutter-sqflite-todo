@@ -153,7 +153,9 @@ class _TodoFormSheetState extends State<TodoFormSheet> {
                   flex: 2,
                   child: FilledButton(
                     onPressed: _submit,
-                    child: Text(_isEditing ? 'Simpan perubahan' : 'Tambah tugas'),
+                    child: Text(
+                      _isEditing ? 'Simpan perubahan' : 'Tambah tugas',
+                    ),
                   ),
                 ),
               ],
@@ -169,10 +171,7 @@ class _PrioritySelector extends StatelessWidget {
   final Priority selected;
   final ValueChanged<Priority> onChanged;
 
-  const _PrioritySelector({
-    required this.selected,
-    required this.onChanged,
-  });
+  const _PrioritySelector({required this.selected, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -189,7 +188,9 @@ class _PrioritySelector extends StatelessWidget {
                 duration: const Duration(milliseconds: 150),
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
-                  color: isSelected ? color.withOpacity(0.12) : Colors.transparent,
+                  color: isSelected
+                      ? color.withOpacity(0.12)
+                      : Colors.transparent,
                   border: Border.all(
                     color: isSelected ? color : Colors.grey.shade300,
                     width: isSelected ? 1.5 : 1,
@@ -211,7 +212,9 @@ class _PrioritySelector extends StatelessWidget {
                       p.label,
                       style: TextStyle(
                         fontSize: 12,
-                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.normal,
                         color: isSelected ? color : Colors.grey,
                       ),
                     ),
