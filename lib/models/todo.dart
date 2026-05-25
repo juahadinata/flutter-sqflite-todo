@@ -6,6 +6,11 @@ enum Priority { low, medium, high }
 // dengan cara yang lebih terstruktur,
 // serta memudahkan penyimpanan di database SQLite dengan menggunakan nilai integer.
 
+/// kenapa pake extension? karena kita ingin menambahkan method tambahan
+/// (label dan value) ke enum Priority tanpa harus mengubah definisi enum itu sendiri.
+/// karena enum di Dart tidak bisa memiliki method atau properti tambahan secara langsung,
+/// kita menggunakan extension untuk menambahkan fungsionalitas tersebut
+/// dengan cara yang bersih dan terpisah dari definisi enum utama.
 extension PriorityExtension on Priority {
   // Mendapatkan label untuk setiap nilai enum
   // label ini akan digunakan untuk menampilkan teks yang sesuai di UI berdasarkan nilai enum
@@ -98,11 +103,17 @@ class Todo {
   Map<String, dynamic> toMap() {
     return {
       if (id != null) 'id': id,
+      // kenapa ada pengecekan id? karena saat insert, id belum ada (null),
+      // tapi saat update, id harus disertakan untuk menentukan record yang akan diupdate.
       'title': title,
       'description': description,
       'is_done': isDone ? 1 : 0,
+      // SQLite tidak memiliki tipe boolean, jadi kita simpan sebagai integer (0 atau 1)
       'priority': priority.value,
       'created_at': createdAt.toIso8601String(),
+      // kenapa menggunakan toIso8601String()? karena SQLite tidak memiliki tipe data DateTime,
+      // jadi kita menyimpan tanggal sebagai string dalam format ISO 8601
+      // yang mudah di-parse kembali ke DateTime saat membaca dari database.
     };
   }
 
